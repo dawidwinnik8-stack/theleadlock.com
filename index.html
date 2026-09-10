@@ -3,1008 +3,354 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LeadLock — Never Lose a Med Spa Lead Again</title>
+<title>Lead Lock — Never lose another med spa lead to silence</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --gold: #C9A96E;
-    --gold-light: #E8D5B0;
-    --gold-dark: #8A6D3A;
-    --ink: #0E0D0B;
-    --cream: #FAF7F2;
-    --warm-gray: #8C8277;
-    --border: rgba(201,169,110,0.25);
-    --white: #FFFFFF;
+  :root{
+    --void:#0a0908; --panel:#17140f; --panel-2:#1d1911;
+    --line:rgba(201,165,74,0.16); --line-soft:rgba(236,231,218,0.08);
+    --gold:#c9a54a; --gold-bright:#e8c877; --gold-dim:#8f7638;
+    --emerald:#1f3b30; --emerald-bright:#5aa082;
+    --wine:#6b2f3b; --wine-bright:#a35468;
+    --ivory:#f1ecdf; --ivory-dim:#a89f8c;
   }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--void); color:var(--ivory); font-family:'Work Sans', sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  h1,h2,h3,.serif{font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.012em; color:var(--ivory);}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1220px; margin:0 auto; padding:0 40px;}
+  ul{list-style:none;}
 
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--ink);
-    color: var(--cream);
-    overflow-x: hidden;
+  body::after{
+    content:""; position:fixed; inset:0; z-index:80; pointer-events:none; opacity:0.035;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
   }
-
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1.25rem 5%;
-    background: rgba(14,13,11,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 0.5px solid var(--border);
-  }
-
-  .nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--gold);
-  }
-
-  .nav-links {
-    display: flex; gap: 2.5rem; list-style: none;
-  }
-
-  .nav-links a {
-    text-decoration: none;
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--warm-gray);
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--gold); }
-
-  .nav-cta {
-    background: var(--gold);
-    color: var(--ink) !important;
-    padding: 0.5rem 1.25rem;
-    border-radius: 2px;
-    font-weight: 500 !important;
-    color: var(--ink);
-    transition: background 0.2s !important;
-  }
-
-  .nav-cta:hover { background: var(--gold-light) !important; color: var(--ink) !important; }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 8rem 5% 5rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-bg {
-    position: absolute; inset: 0;
+  .mesh{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
     background:
-      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,169,110,0.08) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 30% at 80% 80%, rgba(201,169,110,0.04) 0%, transparent 60%);
-  }
-
-  .hero-grid {
-    position: absolute; inset: 0; opacity: 0.04;
-    background-image:
-      linear-gradient(var(--gold) 1px, transparent 1px),
-      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    background: rgba(201,169,110,0.1);
-    border: 0.5px solid var(--border);
-    border-radius: 100px;
-    padding: 0.35rem 1rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 2rem;
-    position: relative;
-  }
-
-  .badge-dot {
-    width: 6px; height: 6px;
-    background: var(--gold);
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.8); }
-  }
-
-  .hero h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(3rem, 7vw, 6.5rem);
-    font-weight: 600;
-    line-height: 1.0;
-    letter-spacing: -0.01em;
-    max-width: 900px;
-    position: relative;
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .hero-sub {
-    font-size: 1.05rem;
-    font-weight: 300;
-    color: var(--warm-gray);
-    max-width: 520px;
-    line-height: 1.75;
-    margin: 1.75rem 0 2.75rem;
-    position: relative;
-  }
-
-  .hero-actions {
-    display: flex; gap: 1rem; align-items: center;
-    position: relative;
-  }
-
-  .btn-primary {
-    background: var(--gold);
-    color: var(--ink);
-    border: none;
-    padding: 0.9rem 2.25rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border-radius: 2px;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.15s;
-    text-decoration: none;
-    display: inline-block;
-  }
-
-  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
-
-  .btn-ghost {
-    background: transparent;
-    color: var(--warm-gray);
-    border: 0.5px solid rgba(140,130,119,0.4);
-    padding: 0.9rem 2.25rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    border-radius: 2px;
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
-    text-decoration: none;
-    display: inline-block;
-  }
-
-  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
-
-  /* STAT STRIP */
-  .stat-strip {
-    display: flex;
-    justify-content: center;
-    gap: 0;
-    border-top: 0.5px solid var(--border);
-    border-bottom: 0.5px solid var(--border);
-    background: rgba(201,169,110,0.04);
-  }
-
-  .stat-item {
-    flex: 1;
-    max-width: 260px;
-    padding: 2.25rem 2rem;
-    text-align: center;
-    border-right: 0.5px solid var(--border);
-  }
-
-  .stat-item:last-child { border-right: none; }
-
-  .stat-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 3rem;
-    font-weight: 600;
-    color: var(--gold);
-    display: block;
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--warm-gray);
-    margin-top: 0.4rem;
-    display: block;
-  }
-
-  /* SECTION SHARED */
-  section { padding: 6rem 5%; }
-
-  .section-tag {
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1rem;
-  }
-
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    font-weight: 600;
-    line-height: 1.15;
-    max-width: 580px;
-  }
-
-  .section-title em { font-style: italic; color: var(--gold); }
-
-  /* PROBLEM */
-  .problem {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-    align-items: center;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .problem-visual {
-    position: relative;
-  }
-
-  .phone-mock {
-    background: #1A1815;
-    border: 0.5px solid var(--border);
-    border-radius: 20px;
-    padding: 1.25rem;
-    max-width: 280px;
-    margin: 0 auto;
-    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
-  }
-
-  .phone-notch {
-    width: 80px; height: 6px;
-    background: #2A2825;
-    border-radius: 10px;
-    margin: 0 auto 1.25rem;
-  }
-
-  .msg {
-    background: #252320;
-    border-radius: 10px;
-    padding: 0.75rem 1rem;
-    font-size: 0.78rem;
-    color: var(--warm-gray);
-    margin-bottom: 0.5rem;
-    line-height: 1.5;
-  }
-
-  .msg.incoming {
-    background: rgba(201,169,110,0.1);
-    border: 0.5px solid var(--border);
-    color: var(--cream);
-  }
-
-  .msg-time { font-size: 0.65rem; color: #5A5650; margin-top: 0.25rem; }
-
-  .ignored-badge {
-    position: absolute;
-    top: -12px; right: 10px;
-    background: #8B2020;
-    color: #FFB3B3;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.25rem 0.75rem;
-    border-radius: 100px;
-  }
-
-  .problem-points {
-    list-style: none;
-    margin-top: 2.5rem;
-  }
-
-  .problem-points li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.85rem;
-    padding: 1rem 0;
-    border-bottom: 0.5px solid rgba(201,169,110,0.1);
-    font-size: 0.9rem;
-    color: var(--warm-gray);
-    line-height: 1.6;
-  }
-
-  .problem-points li:last-child { border-bottom: none; }
-
-  .x-icon {
-    width: 18px; height: 18px;
-    background: rgba(139,32,32,0.2);
-    border: 0.5px solid rgba(255,100,100,0.3);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; margin-top: 2px;
-    font-size: 0.6rem; color: #FF8080;
-  }
-
-  /* HOW IT WORKS */
-  .how-section { background: rgba(201,169,110,0.03); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
-
-  .how-header { text-align: center; margin-bottom: 4rem; }
-
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5px;
-    background: var(--border);
-    max-width: 1100px;
-    margin: 0 auto;
-    border: 0.5px solid var(--border);
-  }
-
-  .step-card {
-    background: var(--ink);
-    padding: 2.5rem 2rem;
-    position: relative;
-  }
-
-  .step-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 4rem;
-    font-weight: 600;
-    color: rgba(201,169,110,0.15);
-    line-height: 1;
-    margin-bottom: 1.25rem;
-  }
-
-  .step-icon {
-    width: 42px; height: 42px;
-    background: rgba(201,169,110,0.1);
-    border: 0.5px solid var(--border);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 1.25rem;
-    font-size: 1.1rem;
-  }
-
-  .step-card h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem;
-    font-weight: 600;
-    margin-bottom: 0.75rem;
-    color: var(--cream);
-  }
-
-  .step-card p {
-    font-size: 0.85rem;
-    color: var(--warm-gray);
-    line-height: 1.7;
-  }
-
-  .step-arrow {
-    position: absolute;
-    right: -20px; top: 50%;
-    transform: translateY(-50%);
-    width: 40px; height: 40px;
-    background: var(--ink);
-    border: 0.5px solid var(--border);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--gold); font-size: 0.9rem;
-    z-index: 2;
-  }
-
-  /* FEATURES */
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 0.5px solid var(--border);
-    max-width: 1100px;
-    margin: 3rem auto 0;
-  }
-
-  .feature-card {
-    background: var(--ink);
-    padding: 2.25rem 2rem;
-  }
-
-  .feature-card:hover { background: rgba(201,169,110,0.04); }
-
-  .feat-icon {
-    font-size: 1.5rem; margin-bottom: 1rem;
-  }
-
-  .feature-card h3 {
-    font-size: 1rem;
-    font-weight: 500;
-    margin-bottom: 0.6rem;
-    color: var(--cream);
-  }
-
-  .feature-card p {
-    font-size: 0.83rem;
-    color: var(--warm-gray);
-    line-height: 1.65;
-  }
-
-  /* RESULT DEMO */
-  .demo-section {
-    background: rgba(201,169,110,0.03);
-    border-top: 0.5px solid var(--border);
-    border-bottom: 0.5px solid var(--border);
-  }
-
-  .demo-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .chat-demo {
-    background: #141310;
-    border: 0.5px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-
-  .chat-header {
-    background: #1C1A17;
-    border-bottom: 0.5px solid var(--border);
-    padding: 0.85rem 1.25rem;
-    display: flex; align-items: center; gap: 0.75rem;
-  }
-
-  .chat-avatar {
-    width: 32px; height: 32px;
-    background: rgba(201,169,110,0.2);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.7rem; color: var(--gold);
-  }
-
-  .chat-name { font-size: 0.85rem; font-weight: 500; }
-  .chat-status { font-size: 0.7rem; color: #3DBE7A; }
-
-  .chat-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
-
-  .bubble {
-    max-width: 85%;
-    padding: 0.7rem 0.95rem;
-    border-radius: 10px;
-    font-size: 0.8rem;
-    line-height: 1.55;
-  }
-
-  .bubble.user {
-    background: #252320;
-    color: var(--warm-gray);
-    align-self: flex-end;
-    border-bottom-right-radius: 3px;
-  }
-
-  .bubble.bot {
-    background: rgba(201,169,110,0.12);
-    border: 0.5px solid var(--border);
-    color: var(--cream);
-    align-self: flex-start;
-    border-bottom-left-radius: 3px;
-  }
-
-  .bubble-time { font-size: 0.62rem; color: #5A5650; margin-top: 0.2rem; }
-
-  .booked-pill {
-    background: rgba(61,190,122,0.12);
-    border: 0.5px solid rgba(61,190,122,0.3);
-    color: #3DBE7A;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    padding: 0.5rem 1rem;
-    border-radius: 100px;
-    text-align: center;
-    margin-top: 0.5rem;
-  }
-
-  /* PRICING */
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    max-width: 1000px;
-    margin: 3rem auto 0;
-  }
-
-  .price-card {
-    border: 0.5px solid var(--border);
-    border-radius: 4px;
-    padding: 2rem 1.75rem;
-    background: rgba(255,255,255,0.02);
-    transition: border-color 0.2s;
-  }
-
-  .price-card:hover { border-color: var(--gold); }
-
-  .price-card.featured {
-    border-color: var(--gold);
-    background: rgba(201,169,110,0.06);
-    position: relative;
-  }
-
-  .featured-badge {
-    position: absolute;
-    top: -11px; left: 50%;
-    transform: translateX(-50%);
-    background: var(--gold);
-    color: var(--ink);
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.2rem 0.85rem;
-    border-radius: 100px;
-    white-space: nowrap;
-  }
-
-  .plan-name {
-    font-size: 0.72rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--warm-gray);
-    margin-bottom: 1rem;
-  }
-
-  .plan-price {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 3rem;
-    font-weight: 600;
-    color: var(--cream);
-    line-height: 1;
-  }
-
-  .plan-price span {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 300;
-    color: var(--warm-gray);
-  }
-
-  .plan-divider {
-    border: none;
-    border-top: 0.5px solid var(--border);
-    margin: 1.5rem 0;
-  }
-
-  .plan-features {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    margin-bottom: 1.75rem;
-  }
-
-  .plan-features li {
-    font-size: 0.82rem;
-    color: var(--warm-gray);
-    display: flex; gap: 0.6rem; align-items: flex-start;
-  }
-
-  .check { color: var(--gold); flex-shrink: 0; }
-
-  /* TESTIMONIALS */
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    max-width: 1100px;
-    margin: 3rem auto 0;
-  }
-
-  .testimonial-card {
-    border: 0.5px solid var(--border);
-    border-radius: 4px;
-    padding: 1.75rem;
-    background: rgba(255,255,255,0.02);
-  }
-
-  .stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
-
-  .testimonial-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.05rem;
-    font-style: italic;
-    color: var(--cream);
-    line-height: 1.6;
-    margin-bottom: 1.25rem;
-  }
-
-  .testimonial-author { font-size: 0.8rem; color: var(--warm-gray); }
-  .testimonial-author strong { color: var(--cream); display: block; font-weight: 500; }
-
-  /* CTA SECTION */
-  .cta-section {
-    text-align: center;
-    padding: 8rem 5%;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .cta-bg {
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(201,169,110,0.07) 0%, transparent 70%);
-  }
-
-  .cta-section h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    font-weight: 600;
-    max-width: 700px;
-    margin: 0 auto 1.5rem;
-    position: relative;
-    line-height: 1.1;
-  }
-
-  .cta-section h2 em { font-style: italic; color: var(--gold); }
-
-  .cta-section p {
-    font-size: 0.95rem;
-    color: var(--warm-gray);
-    max-width: 440px;
-    margin: 0 auto 2.5rem;
-    line-height: 1.7;
-    position: relative;
-  }
-
-  .cta-actions { position: relative; display: flex; gap: 1rem; justify-content: center; }
-
-  /* FOOTER */
-  footer {
-    border-top: 0.5px solid var(--border);
-    padding: 2.5rem 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .footer-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--gold);
-  }
-
-  .footer-links {
-    display: flex; gap: 2rem; list-style: none;
-  }
-
-  .footer-links a {
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    color: var(--warm-gray);
-    text-decoration: none;
-  }
-
-  .footer-links a:hover { color: var(--gold); }
-
-  .footer-copy {
-    font-size: 0.72rem;
-    color: #4A4540;
-  }
-
-  /* ANIMATIONS */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero > * { animation: fadeUp 0.7s ease both; }
-  .hero-badge { animation-delay: 0.1s; }
-  .hero h1 { animation-delay: 0.25s; }
-  .hero-sub { animation-delay: 0.4s; }
-  .hero-actions { animation-delay: 0.55s; }
-
-  /* RESPONSIVE */
-  @media (max-width: 820px) {
-    .problem, .demo-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-    .steps-grid, .features-grid { grid-template-columns: 1fr; gap: 1px; }
-    .pricing-grid, .testimonials-grid { grid-template-columns: 1fr; }
-    .stat-strip { flex-wrap: wrap; }
-    .stat-item { min-width: 50%; border-right: none; border-bottom: 0.5px solid var(--border); }
-    .nav-links { display: none; }
-    .step-arrow { display: none; }
-  }
+      radial-gradient(ellipse 620px 520px at 88% -8%, rgba(201,165,74,0.16), transparent 60%),
+      radial-gradient(ellipse 520px 460px at -4% 18%, rgba(31,59,48,0.42), transparent 62%),
+      radial-gradient(ellipse 460px 420px at 96% 62%, rgba(107,47,59,0.22), transparent 65%),
+      radial-gradient(ellipse 700px 500px at 30% 108%, rgba(31,59,48,0.28), transparent 60%);
+  }
+  section, nav, footer{position:relative; z-index:1;}
+
+  nav{position:sticky; top:0; z-index:50; background:rgba(10,9,8,0.78); backdrop-filter:blur(14px) saturate(140%); border-bottom:1px solid var(--line-soft);}
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:82px;}
+  .brand{display:flex; align-items:center; gap:13px;}
+  .brand img{height:36px; width:36px;}
+  .brand span{font-family:'Fraunces', serif; font-size:20px; letter-spacing:0.01em; color:var(--ivory);}
+  .nav-links{display:flex; align-items:center; gap:40px;}
+  .nav-links a{font-size:14.5px; color:var(--ivory-dim); transition:color 0.25s ease;}
+  .nav-links a:hover{color:var(--gold-bright);}
+  .nav-cta{font-size:14px; padding:11px 24px; border:1px solid var(--gold); border-radius:2px; color:var(--gold-bright); transition:all 0.25s ease; white-space:nowrap;}
+  .nav-cta:hover{background:var(--gold); color:var(--void);}
+
+  header.hero{padding:110px 0 100px;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:center;}
+  .hero-eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:14px; color:var(--gold-bright); font-style:italic; font-family:'Fraunces', serif; margin-bottom:26px; opacity:0; animation:riseIn 0.8s ease 0.1s forwards;}
+  .hero-eyebrow::before{content:""; width:26px; height:1px; background:var(--gold);}
+  .hero h1{font-size:clamp(38px, 4.4vw, 58px); line-height:1.08; margin-bottom:26px; opacity:0; animation:riseIn 0.9s ease 0.25s forwards;}
+  .hero h1 em{font-style:normal; color:var(--gold-bright);}
+  .hero p.lead{font-size:18px; color:var(--ivory-dim); max-width:46ch; margin-bottom:38px; opacity:0; animation:riseIn 0.9s ease 0.4s forwards;}
+  .hero .cta-row{display:flex; align-items:center; gap:26px; flex-wrap:wrap; opacity:0; animation:riseIn 0.9s ease 0.55s forwards;}
+  @keyframes riseIn{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);}}
+  .btn-primary{display:inline-block; background:var(--gold); color:var(--void); font-size:15px; font-weight:500; padding:16px 32px; border-radius:2px; transition:all 0.25s ease;}
+  .btn-primary:hover{background:var(--gold-bright); transform:translateY(-2px); box-shadow:0 14px 30px -12px rgba(201,165,74,0.45);}
+  .btn-ghost{display:inline-block; font-size:14.5px; color:var(--ivory-dim); border-bottom:1px solid var(--line-soft); padding-bottom:2px; transition:all 0.25s ease;}
+  .btn-ghost:hover{color:var(--gold-bright); border-color:var(--gold);}
+
+  .stat-row{display:flex; gap:44px; margin-top:56px; flex-wrap:wrap; opacity:0; animation:riseIn 0.9s ease 0.7s forwards;}
+  .stat-row .stat-num{font-family:'Fraunces', serif; font-size:28px; color:var(--gold-bright);}
+  .stat-row .stat-label{font-size:13px; color:var(--ivory-dim); margin-top:4px; max-width:16ch;}
+
+  /* phone mockup */
+  .phone{
+    background:var(--panel); border:1px solid var(--line); border-radius:18px;
+    padding:26px; max-width:360px; margin-left:auto;
+    box-shadow:0 40px 90px -30px rgba(0,0,0,0.6);
+  }
+  .phone-head{display:flex; align-items:center; gap:10px; margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--line-soft);}
+  .phone-avatar{width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg, var(--gold), var(--emerald)); display:flex; align-items:center; justify-content:center; font-family:'Fraunces', serif; font-size:13px; color:var(--void);}
+  .phone-head .who{font-size:13.5px; color:var(--ivory);}
+  .phone-head .status{font-size:11.5px; color:var(--ivory-dim);}
+  .bubble{padding:12px 15px; border-radius:12px; font-size:13.5px; max-width:82%; margin-bottom:10px; line-height:1.5;}
+  .bubble.in{background:var(--panel-2); color:var(--ivory-dim); border-bottom-left-radius:2px;}
+  .bubble.out{background:var(--gold); color:var(--void); margin-left:auto; border-bottom-right-radius:2px; font-weight:500;}
+  .bubble-time{font-size:10.5px; color:var(--ivory-dim); margin:2px 0 14px; text-align:right;}
+  .bubble-time.left{text-align:left;}
+  .phone-cta{margin-top:6px; text-align:center; padding:11px; background:var(--emerald); color:var(--emerald-bright); border-radius:8px; font-size:12.5px; font-family:'Fraunces', serif; font-style:italic;}
+
+  .section-label{font-family:'Fraunces', serif; font-style:italic; font-size:15px; color:var(--gold-bright); margin-bottom:16px; display:inline-flex; align-items:center; gap:10px;}
+  .section-label::before{content:""; width:22px; height:1px; background:var(--gold);}
+
+  .problem{padding:110px 0; border-top:1px solid var(--line-soft);}
+  .problem-grid{display:grid; grid-template-columns:0.95fr 1.05fr; gap:76px; align-items:start;}
+  .problem h2{font-size:clamp(29px,3.2vw,40px); line-height:1.2; max-width:17ch; margin-bottom:24px;}
+  .problem .sub{color:var(--ivory-dim); font-size:16px; max-width:42ch; margin-bottom:36px;}
+  .problem-list{border-top:1px solid var(--line-soft);}
+  .problem-list li{padding:18px 0; border-bottom:1px solid var(--line-soft); font-size:15.5px; color:var(--ivory-dim); display:flex; gap:16px;}
+  .problem-list li .x{color:var(--wine-bright); font-family:'Fraunces', serif; font-style:italic;}
+
+  .how{padding:110px 0; border-top:1px solid var(--line-soft); background:linear-gradient(180deg, rgba(31,59,48,0.16), transparent 65%);}
+  .how-head{max-width:54ch; margin-bottom:68px;}
+  .how-head h2{font-size:clamp(29px,3.2vw,40px);}
+  .steps{display:grid; grid-template-columns:repeat(3, 1fr); gap:0; border-top:1px solid var(--line-soft);}
+  .step{padding:38px 36px 0 0; border-right:1px solid var(--line-soft);}
+  .step:last-child{border-right:none;}
+  .step:first-child{padding-left:0;}
+  .step-num{font-family:'Fraunces', serif; font-size:15px; color:var(--gold-bright); border:1px solid var(--gold); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:28px;}
+  .step h3{font-size:20.5px; margin-bottom:13px; font-weight:500;}
+  .step p{color:var(--ivory-dim); font-size:15.5px; max-width:32ch;}
+  .step-time{display:block; margin-top:20px; font-size:13px; color:var(--emerald-bright); font-style:italic; font-family:'Fraunces', serif;}
+
+  .features{padding:110px 0; border-top:1px solid var(--line-soft);}
+  .features-head{max-width:54ch; margin-bottom:60px;}
+  .features-head h2{font-size:clamp(29px,3.2vw,40px);}
+  .feature-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft);}
+  .feature{background:var(--void); padding:38px;}
+  .feature h3{font-size:18px; margin-bottom:10px; font-weight:500;}
+  .feature p{color:var(--ivory-dim); font-size:14.5px; max-width:36ch;}
+  .feature .tag{font-size:12px; color:var(--gold-bright); font-style:italic; font-family:'Fraunces', serif; margin-bottom:14px; display:block;}
+
+  .outcome{padding:110px 0; border-top:1px solid var(--line-soft);}
+  .outcome-panel{background:var(--panel); border:1px solid var(--line); border-radius:2px; padding:60px; display:grid; grid-template-columns:1fr auto 1fr; gap:44px; align-items:center; position:relative; overflow:hidden;}
+  .outcome-panel::before{content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, var(--gold), var(--emerald-bright), var(--wine-bright), var(--gold));}
+  .outcome-panel .col h4{font-size:13px; color:var(--ivory-dim); font-weight:400; margin-bottom:12px;}
+  .outcome-panel .col .big{font-family:'Fraunces', serif; font-size:46px; color:var(--gold-bright);}
+  .outcome-panel .col p.note{font-size:14px; color:var(--ivory-dim); margin-top:10px; max-width:30ch;}
+  .divider-line{width:1px; height:74px; background:var(--line-soft); justify-self:center;}
+  .outcome-caption{margin-top:24px; font-size:13.5px; color:var(--ivory-dim); font-style:italic; font-family:'Fraunces', serif;}
+
+  .faq{padding:110px 0; border-top:1px solid var(--line-soft);}
+  .faq-head{max-width:50ch; margin-bottom:56px;}
+  .faq-head h2{font-size:clamp(29px,3.2vw,40px);}
+  .faq-list{border-top:1px solid var(--line-soft); max-width:840px;}
+  .faq-list details{border-bottom:1px solid var(--line-soft); padding:24px 0;}
+  .faq-list summary{cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; font-family:'Fraunces', serif; font-size:19px; color:var(--ivory);}
+  .faq-list summary::-webkit-details-marker{display:none;}
+  .faq-list summary .plus{font-family:'Work Sans', sans-serif; font-size:22px; color:var(--gold); transition:transform 0.3s ease;}
+  .faq-list details[open] summary .plus{transform:rotate(45deg);}
+  .faq-list .answer{color:var(--ivory-dim); font-size:15.5px; max-width:62ch; margin-top:16px; line-height:1.7;}
+
+  .close{padding:130px 0 140px; text-align:center; border-top:1px solid var(--line-soft);}
+  .close img{width:60px; margin:0 auto 30px; opacity:0.9;}
+  .close h2{font-size:clamp(32px,4vw,46px); max-width:19ch; margin:0 auto 34px;}
+  .close .cta-sub{margin-top:20px; color:var(--ivory-dim); font-size:14.5px;}
+
+  footer{padding:44px 0; border-top:1px solid var(--line-soft);}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center;}
+  footer .fine{font-size:13px; color:var(--ivory-dim);}
+
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .hero-grid{grid-template-columns:1fr; gap:52px;}
+    .phone{margin:0 auto;}
+    .problem-grid, .feature-grid{grid-template-columns:1fr; gap:44px;}
+    .steps{grid-template-columns:1fr; row-gap:38px;}
+    .step{border-right:none; border-bottom:1px solid var(--line-soft); padding:0 0 34px 0;}
+    .step:first-child{padding-left:0;}
+    .outcome-panel{grid-template-columns:1fr; text-align:center; padding:44px 30px;}
+    .divider-line{width:70px; height:1px;}
+    footer .wrap{flex-direction:column; gap:16px; text-align:center;}
+    .stat-row{gap:30px;}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important; animation-iteration-count:1 !important;}}
+  a:focus-visible, summary:focus-visible{outline:2px solid var(--gold-bright); outline-offset:3px;}
 </style>
 </head>
 <body>
+<div class="mesh"></div>
 
-<!-- NAV -->
 <nav>
-  <div class="nav-logo">LeadLock</div>
-  <ul class="nav-links">
-    <li><a href="#problem">The Problem</a></li>
-    <li><a href="#how">How It Works</a></li>
-    <li><a href="https://calendly.com/leadlock-theleadlock/30min" target="_blank" class="nav-cta">Book a Demo</a></li>
-  </ul>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span>Lead Lock</span>
+    </a>
+    <div class="nav-links">
+      <a href="#problem">The problem</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-cta" href="https://calendly.com/leadlock-theleadlock/30min" target="_blank" rel="noopener">Book a demo</a>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-
-  <div class="hero-badge">
-    <span class="badge-dot"></span>
-    Med Spa Automation — AI-Powered Lead Response
-  </div>
-
-  <h1>Your paid leads deserve<br>an <em>instant</em> reply.</h1>
-
-  <p class="hero-sub">
-    LeadLock responds to every new inquiry within 60 seconds — 24/7 — and turns them into booked appointments before they call your competitor.
-  </p>
-
-  <div class="hero-actions">
-    <a href="https://calendly.com/leadlock-theleadlock/30min" target="_blank" class="btn-primary">Book a Free Demo</a>
-    <a href="#how" class="btn-ghost">See How It Works</a>
-  </div>
-</section>
-
-<!-- STAT STRIP -->
-<div class="stat-strip">
-  <div class="stat-item">
-    <span class="stat-num">&lt;60s</span>
-    <span class="stat-label">Average response time</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-num">78%</span>
-    <span class="stat-label">Lead-to-appointment rate</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-num">24/7</span>
-    <span class="stat-label">Always-on coverage</span>
-  </div>
-  <div class="stat-item">
-    <span class="stat-num">3×</span>
-    <span class="stat-label">More bookings from same ad spend</span>
-  </div>
-</div>
-
-<!-- PROBLEM SECTION -->
-<section id="problem">
-  <div class="problem">
-    <div class="problem-text">
-      <p class="section-tag">The Problem</p>
-      <h2 class="section-title">You're paying for leads that go cold <em>in minutes.</em></h2>
-      <p style="font-size:0.9rem; color:var(--warm-gray); line-height:1.75; margin-top:1.25rem; max-width:440px;">
-        Studies show that 78% of patients book with the first provider who responds. If your team takes hours — or misses the inquiry entirely — that $50–$150 lead just walked into a competitor's door.
-      </p>
-      <ul class="problem-points">
-        <li>
-          <span class="x-icon">✕</span>
-          Staff can't respond to leads at 9pm when ads are still running
-        </li>
-        <li>
-          <span class="x-icon">✕</span>
-          Leads go cold within 5 minutes of first contact — silence kills conversions
-        </li>
-        <li>
-          <span class="x-icon">✕</span>
-          You're spending thousands on ads but losing half the bookings at follow-up
-        </li>
-        <li>
-          <span class="x-icon">✕</span>
-          Manual follow-up is inconsistent and falls through the cracks
-        </li>
-      </ul>
-    </div>
-
-    <div class="problem-visual">
-      <div class="phone-mock" style="position:relative;">
-        <span class="ignored-badge">Unanswered — 4 hrs ago</span>
-        <div class="phone-notch"></div>
-        <div class="msg incoming">
-          Hi! I saw your ad for the Botox special. Do you have anything available this week? 😊
-          <div class="msg-time">7:42 PM</div>
-        </div>
-        <div class="msg">
-          <div style="color:#4A4540; font-style:italic; font-size:0.75rem;">No reply sent...</div>
-          <div class="msg-time">11:58 PM</div>
-        </div>
-        <div class="msg incoming" style="background:rgba(139,32,32,0.08); border-color:rgba(255,100,100,0.15);">
-          Never mind, I booked somewhere else. Thanks anyway.
-          <div class="msg-time">Next day, 9:15 AM</div>
-        </div>
-      </div>
-      <p style="text-align:center; font-size:0.75rem; color:#4A4540; margin-top:1.25rem; letter-spacing:0.06em; text-transform:uppercase;">This happens to most med spas every day.</p>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section id="how" class="how-section">
-  <div class="how-header">
-    <p class="section-tag">The Solution</p>
-    <h2 class="section-title" style="margin:0 auto; text-align:center;">From inquiry to <em>appointment</em> — automatically.</h2>
-  </div>
-
-  <div class="steps-grid">
-    <div class="step-card">
-      <div class="step-num">01</div>
-      <div class="step-icon">⚡</div>
-      <h3>Instant Response</h3>
-      <p>The moment a new lead comes in — from any channel — our AI responds within 60 seconds with a personalized, on-brand message. Day or night.</p>
-      <div class="step-arrow" style="display:none;">→</div>
-    </div>
-    <div class="step-card">
-      <div class="step-num">02</div>
-      <div class="step-icon">💬</div>
-      <h3>Qualify & Nurture</h3>
-      <p>Our AI asks the right questions, handles objections, and keeps the conversation warm — just like your best receptionist, but always available.</p>
-    </div>
-    <div class="step-card">
-      <div class="step-num">03</div>
-      <div class="step-icon">📅</div>
-      <h3>Book the Appointment</h3>
-      <p>Once qualified, the system offers available slots and secures the booking — synced directly to your calendar. Zero friction, zero dropped leads.</p>
-    </div>
-  </div>
-
-  <div style="text-align:center; margin-top:3.5rem;">
-    <p class="section-tag" style="margin-bottom:1.5rem;">Everything it handles for you</p>
-    <div class="features-grid" style="margin-top:0;">
-      <div class="feature-card">
-        <div class="feat-icon">📲</div>
-        <h3>Omnichannel Lead Capture</h3>
-        <p>Responds to leads from Instagram DMs, Facebook, web forms, SMS, and Google — all from a single unified inbox.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feat-icon">🤖</div>
-        <h3>AI Trained on Your Brand Voice</h3>
-        <p>We configure the AI with your treatments, FAQs, promotions, and tone — so it sounds like your team, not a robot.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feat-icon">🔄</div>
-        <h3>Smart Follow-Up Sequences</h3>
-        <p>If a lead goes quiet, the system follows up at strategic intervals — recapturing interest without spamming.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feat-icon">📊</div>
-        <h3>Live Dashboard & Reporting</h3>
-        <p>See every conversation, conversion rate, and revenue recovered — all in a simple weekly report built for owners.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LIVE DEMO -->
-<section class="demo-section" style="padding:6rem 5%;">
-  <div class="demo-inner">
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
     <div>
-      <p class="section-tag">See It In Action</p>
-      <h2 class="section-title">A lead comes in at <em>11:30 PM.</em> LeadLock answers.</h2>
-      <p style="font-size:0.88rem; color:var(--warm-gray); line-height:1.75; margin-top:1.25rem; max-width:400px;">
-        No staff needed. The AI greets them, qualifies the inquiry, presents availability, and secures the booking — all in under 3 minutes.
-      </p>
-      <ul class="plan-features" style="margin-top:2rem;">
-        <li><span class="check">✦</span> Response personalized with their name and treatment</li>
-        <li><span class="check">✦</span> Appointment confirmed and synced to your calendar</li>
-        <li><span class="check">✦</span> You wake up to a new booking, not a lost lead</li>
-      </ul>
+      <p class="hero-eyebrow">Med spa lead recovery</p>
+      <h1>Your paid leads deserve an <em>instant</em> reply.</h1>
+      <p class="lead">Lead Lock catches every missed call and after-hours inquiry, and gets the client a text and email within a minute — with a direct link to book, before they call the next spa on their list.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://calendly.com/leadlock-theleadlock/30min" target="_blank" rel="noopener">Book a free demo</a>
+        <a class="btn-ghost" href="#how">See how it works</a>
+      </div>
+      <div class="stat-row">
+        <div><div class="stat-num">&lt;60s</div><div class="stat-label">Time to first response</div></div>
+        <div><div class="stat-num">24/7</div><div class="stat-label">Coverage, including after hours</div></div>
+        <div><div class="stat-num">0</div><div class="stat-label">Extra steps for your front desk</div></div>
+      </div>
     </div>
+    <div class="phone">
+      <div class="phone-head">
+        <div class="phone-avatar">LL</div>
+        <div>
+          <div class="who">Lead Lock</div>
+          <div class="status">Missed call detected</div>
+        </div>
+      </div>
+      <div class="bubble in">Missed call from (305) 555-0148 — no answer after 15s</div>
+      <div class="bubble-time left">9:42 PM</div>
+      <div class="bubble out">Hi! Sorry we missed you at Luxe Med Spa — grab a time that works for you here 👇</div>
+      <div class="bubble-time">9:42 PM · sent automatically</div>
+      <div class="phone-cta">Booking link sent by SMS + email</div>
+    </div>
+  </div>
+</header>
 
-    <div class="chat-demo">
-      <div class="chat-header">
-        <div class="chat-avatar">L</div>
-        <div>
-          <div class="chat-name">Luxe Med Spa ✦</div>
-          <div class="chat-status">● Online now</div>
-        </div>
-      </div>
-      <div class="chat-body">
-        <div style="align-self:flex-end;">
-          <div class="bubble user">Hi, I saw your ad for the laser hair removal package. Is it still available?</div>
-          <div class="bubble-time" style="text-align:right;">11:31 PM</div>
-        </div>
-        <div>
-          <div class="bubble bot">Hi Jessica! 👋 Yes, our summer laser package is still available — it includes 6 sessions and we have openings this week. Which area were you thinking of treating?</div>
-          <div class="bubble-time">11:31 PM · LeadLock AI</div>
-        </div>
-        <div style="align-self:flex-end;">
-          <div class="bubble user">Underarms and legs please. What's the price?</div>
-          <div class="bubble-time" style="text-align:right;">11:33 PM</div>
-        </div>
-        <div>
-          <div class="bubble bot">Great choice! The full leg + underarm package is $799 for 6 sessions (normally $1,100). I have Thursday at 2pm or Friday at 10am available — which works better for you?</div>
-          <div class="bubble-time">11:33 PM · LeadLock AI</div>
-        </div>
-        <div style="align-self:flex-end;">
-          <div class="bubble user">Friday at 10 sounds perfect!</div>
-          <div class="bubble-time" style="text-align:right;">11:34 PM</div>
-        </div>
-        <div>
-          <div class="bubble bot">You're booked! ✅ Friday at 10am with our senior laser technician. A confirmation has been sent to your email. We can't wait to see you!</div>
-          <div class="bubble-time">11:34 PM · LeadLock AI</div>
-        </div>
-        <div class="booked-pill">✓ Appointment booked & synced to calendar — 11:34 PM</div>
-      </div>
+<section class="problem" id="problem">
+  <div class="wrap problem-grid">
+    <div>
+      <p class="section-label">The problem</p>
+      <h2>You're paying for leads that go cold in minutes.</h2>
+      <p class="sub">The first provider to respond usually wins the booking. If a call rings out or an inquiry sits for even an hour, that client has likely already reached out to someone else.</p>
     </div>
+    <ul class="problem-list">
+      <li><span class="x">—</span> Your front desk can't answer every call while a client is in the chair.</li>
+      <li><span class="x">—</span> After-hours and weekend inquiries currently go straight to voicemail.</li>
+      <li><span class="x">—</span> A caller who doesn't get through rarely calls back — they just try the next spa.</li>
+      <li><span class="x">—</span> Manual follow-up is inconsistent and easy to let slip on a busy day.</li>
+    </ul>
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
-<section>
-  <div style="max-width:1100px; margin:0 auto;">
-    <p class="section-tag" style="text-align:center;">What Clients Say</p>
-    <h2 class="section-title" style="text-align:center; margin:0 auto 0;">Real results from <em>real med spas.</em></h2>
-    <div class="testimonials-grid">
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p class="testimonial-text">"We were losing at least 15 leads a week just from after-hours inquiries. LeadLock recovered all of it — we made back the investment in the first week."</p>
-        <div class="testimonial-author">
-          <strong>Dr. Alicia Reyes</strong>
-          Renew Aesthetics, Miami FL
-        </div>
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="how-head">
+      <p class="section-label">How it works</p>
+      <h2>From a missed ring to a booked appointment, in under a minute.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>The phone goes unanswered</h3>
+        <p>After 15 seconds of ringing, Lead Lock steps in automatically. Your number and phone system stay exactly as they are.</p>
+        <span class="step-time">0:15</span>
       </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p class="testimonial-text">"The AI sounds exactly like our staff. Clients don't even realize it's automated. Our booking rate went from 31% to 74% in 30 days."</p>
-        <div class="testimonial-author">
-          <strong>Marcus Chen, Owner</strong>
-          Glow Studio, Austin TX
-        </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>The client gets a text and email</h3>
+        <p>A short, on-brand message goes out immediately with a direct link to book — no forms, no waiting on a call back.</p>
+        <span class="step-time">0:45</span>
       </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p class="testimonial-text">"I was skeptical. Now I wake up every morning to new appointments that booked while I slept. This is the best thing I've done for my practice."</p>
-        <div class="testimonial-author">
-          <strong>Sophie Laurent</strong>
-          Pur Spa, Beverly Hills CA
-        </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Your team sees it happen</h3>
+        <p>The lead, contact details, and booking status show up in your dashboard the moment it happens — nothing to chase down later.</p>
+        <span class="step-time">0:60</span>
       </div>
     </div>
   </div>
 </section>
 
-
-<!-- CTA SECTION -->
-<section id="cta" class="cta-section">
-  <div class="cta-bg"></div>
-  <p class="section-tag">Ready to Stop Losing Leads?</p>
-  <h2>Book a free demo.<br>See <em>live results</em> in 15 min.</h2>
-  <p>We'll show you exactly how many leads your spa is losing right now — and how LeadLock recovers them automatically starting day one.</p>
-  <div class="cta-actions">
-    <a href="https://calendly.com/leadlock-theleadlock/30min" target="_blank" class="btn-primary">Book Your Free Demo</a>
+<section class="features">
+  <div class="wrap">
+    <div class="features-head">
+      <p class="section-label">What it handles for you</p>
+      <h2>Built to run quietly in the background.</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <span class="tag">Missed calls</span>
+        <h3>Instant call recovery</h3>
+        <p>Any call that rings out triggers an automatic text and email response within about a minute — no staff action required.</p>
+      </div>
+      <div class="feature">
+        <span class="tag">Booking</span>
+        <h3>Direct booking link</h3>
+        <p>The client taps a link and picks a time that works for them, synced straight to your calendar.</p>
+      </div>
+      <div class="feature">
+        <span class="tag">Visibility</span>
+        <h3>Live lead dashboard</h3>
+        <p>See every recovered lead, its source, and its status in one simple view — built for an owner glancing between appointments, not a data analyst.</p>
+      </div>
+      <div class="feature">
+        <span class="tag">Setup</span>
+        <h3>On your existing number</h3>
+        <p>No new phone number, no new hardware. Lead Lock connects to what you already use and stays out of your team's way.</p>
+      </div>
+    </div>
   </div>
-  <p style="font-size:0.75rem; color:#4A4540; margin-top:1.5rem; position:relative;">No commitment required · Setup in 48 hours · 30-day guarantee</p>
 </section>
 
-<!-- FOOTER -->
+<section class="outcome">
+  <div class="wrap">
+    <p class="section-label">What recovery looks like</p>
+    <div class="outcome-panel">
+      <div class="col">
+        <h4>A typical spa, missing calls quietly</h4>
+        <div class="big">~30</div>
+        <p class="note">unanswered calls in a month, most never followed up on</p>
+      </div>
+      <div class="divider-line"></div>
+      <div class="col">
+        <h4>With Lead Lock running</h4>
+        <div class="big">8–12</div>
+        <p class="note">of those calls turn into booked appointments instead of silence</p>
+      </div>
+    </div>
+    <p class="outcome-caption">Illustrative figures for a front desk answering 25–35 calls a day — your numbers depend on your call volume and average ticket.</p>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="faq-head">
+      <p class="section-label">Before you book</p>
+      <h2>A few things owners usually ask.</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Does this replace my front desk or phone system?<span class="plus">+</span></summary>
+        <p class="answer">No. Your number and staff stay exactly as they are. Lead Lock only steps in on the calls that would otherwise go unanswered.</p>
+      </details>
+      <details>
+        <summary>How long does setup take?<span class="plus">+</span></summary>
+        <p class="answer">Most spas are live within a few business days. We connect to your existing phone line and booking calendar — there's nothing new for your team to learn day to day.</p>
+      </details>
+      <details>
+        <summary>What does the client actually receive?<span class="plus">+</span></summary>
+        <p class="answer">A short text and email within about a minute of the missed call, with a direct link to book a time — written in your spa's voice, not a generic auto-reply.</p>
+      </details>
+      <details>
+        <summary>Do you work outside med spas?<span class="plus">+</span></summary>
+        <p class="answer">Right now we focus specifically on med spas, so the timing, tone, and booking flow are built around how your clients actually reach out.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2>Stop losing clients to a phone that rang too long.</h2>
+    <a class="btn-primary" href="https://calendly.com/leadlock-theleadlock/30min" target="_blank" rel="noopener">Book a free demo</a>
+    <p class="cta-sub">15 minutes. We'll show you exactly how it runs on your line.</p>
+  </div>
+</section>
+
 <footer>
-  <div class="footer-logo">LeadLock</div>
-  <ul class="footer-links">
-    <li><a href="#">Privacy Policy</a></li>
-    <li><a href="#">Terms of Service</a></li>
-  </ul>
-  <p class="footer-copy">© 2025 LeadLock. All rights reserved.</p>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span>Lead Lock</span>
+    </a>
+    <span class="fine">© 2026 Lead Lock. All rights reserved.</span>
+  </div>
 </footer>
 
 </body>
