@@ -1,357 +1,173 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lead Lock — Never lose another med spa lead to silence</title>
+<title>Lead Lock — Booked home surveys for UK kitchen &amp; bathroom companies</title>
+<meta name="description" content="We run your Meta ads and our AI assistant calls every new enquiry within 60 seconds, qualifies the job and books the home survey straight into your diary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-  :root{
-    --void:#0a0908; --panel:#17140f; --panel-2:#1d1911;
-    --line:rgba(201,165,74,0.16); --line-soft:rgba(236,231,218,0.08);
-    --gold:#c9a54a; --gold-bright:#e8c877; --gold-dim:#8f7638;
-    --emerald:#1f3b30; --emerald-bright:#5aa082;
-    --wine:#6b2f3b; --wine-bright:#a35468;
-    --ivory:#f1ecdf; --ivory-dim:#a89f8c;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{background:var(--void); color:var(--ivory); font-family:'Work Sans', sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
-  h1,h2,h3,.serif{font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.012em; color:var(--ivory);}
-  a{color:inherit; text-decoration:none;}
-  img{max-width:100%; display:block;}
-  .wrap{max-width:1220px; margin:0 auto; padding:0 40px;}
-  ul{list-style:none;}
-
-  body::after{
-    content:""; position:fixed; inset:0; z-index:80; pointer-events:none; opacity:0.035;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  }
-  .mesh{
-    position:fixed; inset:0; z-index:0; pointer-events:none;
-    background:
-      radial-gradient(ellipse 620px 520px at 88% -8%, rgba(201,165,74,0.16), transparent 60%),
-      radial-gradient(ellipse 520px 460px at -4% 18%, rgba(31,59,48,0.42), transparent 62%),
-      radial-gradient(ellipse 460px 420px at 96% 62%, rgba(107,47,59,0.22), transparent 65%),
-      radial-gradient(ellipse 700px 500px at 30% 108%, rgba(31,59,48,0.28), transparent 60%);
-  }
-  section, nav, footer{position:relative; z-index:1;}
-
-  nav{position:sticky; top:0; z-index:50; background:rgba(10,9,8,0.78); backdrop-filter:blur(14px) saturate(140%); border-bottom:1px solid var(--line-soft);}
-  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:82px;}
-  .brand{display:flex; align-items:center; gap:13px;}
-  .brand img{height:36px; width:36px;}
-  .brand span{font-family:'Fraunces', serif; font-size:20px; letter-spacing:0.01em; color:var(--ivory);}
-  .nav-links{display:flex; align-items:center; gap:40px;}
-  .nav-links a{font-size:14.5px; color:var(--ivory-dim); transition:color 0.25s ease;}
-  .nav-links a:hover{color:var(--gold-bright);}
-  .nav-cta{font-size:14px; padding:11px 24px; border:1px solid var(--gold); border-radius:2px; color:var(--gold-bright); transition:all 0.25s ease; white-space:nowrap;}
-  .nav-cta:hover{background:var(--gold); color:var(--void);}
-
-  header.hero{padding:110px 0 100px;}
-  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:center;}
-  .hero-eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:14px; color:var(--gold-bright); font-style:italic; font-family:'Fraunces', serif; margin-bottom:26px; opacity:0; animation:riseIn 0.8s ease 0.1s forwards;}
-  .hero-eyebrow::before{content:""; width:26px; height:1px; background:var(--gold);}
-  .hero h1{font-size:clamp(38px, 4.4vw, 58px); line-height:1.08; margin-bottom:26px; opacity:0; animation:riseIn 0.9s ease 0.25s forwards;}
-  .hero h1 em{font-style:normal; color:var(--gold-bright);}
-  .hero p.lead{font-size:18px; color:var(--ivory-dim); max-width:46ch; margin-bottom:38px; opacity:0; animation:riseIn 0.9s ease 0.4s forwards;}
-  .hero .cta-row{display:flex; align-items:center; gap:26px; flex-wrap:wrap; opacity:0; animation:riseIn 0.9s ease 0.55s forwards;}
-  @keyframes riseIn{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);}}
-  .btn-primary{display:inline-block; background:var(--gold); color:var(--void); font-size:15px; font-weight:500; padding:16px 32px; border-radius:2px; transition:all 0.25s ease;}
-  .btn-primary:hover{background:var(--gold-bright); transform:translateY(-2px); box-shadow:0 14px 30px -12px rgba(201,165,74,0.45);}
-  .btn-ghost{display:inline-block; font-size:14.5px; color:var(--ivory-dim); border-bottom:1px solid var(--line-soft); padding-bottom:2px; transition:all 0.25s ease;}
-  .btn-ghost:hover{color:var(--gold-bright); border-color:var(--gold);}
-
-  .stat-row{display:flex; gap:44px; margin-top:56px; flex-wrap:wrap; opacity:0; animation:riseIn 0.9s ease 0.7s forwards;}
-  .stat-row .stat-num{font-family:'Fraunces', serif; font-size:28px; color:var(--gold-bright);}
-  .stat-row .stat-label{font-size:13px; color:var(--ivory-dim); margin-top:4px; max-width:16ch;}
-
-  /* phone mockup */
-  .phone{
-    background:var(--panel); border:1px solid var(--line); border-radius:18px;
-    padding:26px; max-width:360px; margin-left:auto;
-    box-shadow:0 40px 90px -30px rgba(0,0,0,0.6);
-  }
-  .phone-head{display:flex; align-items:center; gap:10px; margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--line-soft);}
-  .phone-avatar{width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg, var(--gold), var(--emerald)); display:flex; align-items:center; justify-content:center; font-family:'Fraunces', serif; font-size:13px; color:var(--void);}
-  .phone-head .who{font-size:13.5px; color:var(--ivory);}
-  .phone-head .status{font-size:11.5px; color:var(--ivory-dim);}
-  .bubble{padding:12px 15px; border-radius:12px; font-size:13.5px; max-width:82%; margin-bottom:10px; line-height:1.5;}
-  .bubble.in{background:var(--panel-2); color:var(--ivory-dim); border-bottom-left-radius:2px;}
-  .bubble.out{background:var(--gold); color:var(--void); margin-left:auto; border-bottom-right-radius:2px; font-weight:500;}
-  .bubble-time{font-size:10.5px; color:var(--ivory-dim); margin:2px 0 14px; text-align:right;}
-  .bubble-time.left{text-align:left;}
-  .phone-cta{margin-top:6px; text-align:center; padding:11px; background:var(--emerald); color:var(--emerald-bright); border-radius:8px; font-size:12.5px; font-family:'Fraunces', serif; font-style:italic;}
-
-  .section-label{font-family:'Fraunces', serif; font-style:italic; font-size:15px; color:var(--gold-bright); margin-bottom:16px; display:inline-flex; align-items:center; gap:10px;}
-  .section-label::before{content:""; width:22px; height:1px; background:var(--gold);}
-
-  .problem{padding:110px 0; border-top:1px solid var(--line-soft);}
-  .problem-grid{display:grid; grid-template-columns:0.95fr 1.05fr; gap:76px; align-items:start;}
-  .problem h2{font-size:clamp(29px,3.2vw,40px); line-height:1.2; max-width:17ch; margin-bottom:24px;}
-  .problem .sub{color:var(--ivory-dim); font-size:16px; max-width:42ch; margin-bottom:36px;}
-  .problem-list{border-top:1px solid var(--line-soft);}
-  .problem-list li{padding:18px 0; border-bottom:1px solid var(--line-soft); font-size:15.5px; color:var(--ivory-dim); display:flex; gap:16px;}
-  .problem-list li .x{color:var(--wine-bright); font-family:'Fraunces', serif; font-style:italic;}
-
-  .how{padding:110px 0; border-top:1px solid var(--line-soft); background:linear-gradient(180deg, rgba(31,59,48,0.16), transparent 65%);}
-  .how-head{max-width:54ch; margin-bottom:68px;}
-  .how-head h2{font-size:clamp(29px,3.2vw,40px);}
-  .steps{display:grid; grid-template-columns:repeat(3, 1fr); gap:0; border-top:1px solid var(--line-soft);}
-  .step{padding:38px 36px 0 0; border-right:1px solid var(--line-soft);}
-  .step:last-child{border-right:none;}
-  .step:first-child{padding-left:0;}
-  .step-num{font-family:'Fraunces', serif; font-size:15px; color:var(--gold-bright); border:1px solid var(--gold); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:28px;}
-  .step h3{font-size:20.5px; margin-bottom:13px; font-weight:500;}
-  .step p{color:var(--ivory-dim); font-size:15.5px; max-width:32ch;}
-  .step-time{display:block; margin-top:20px; font-size:13px; color:var(--emerald-bright); font-style:italic; font-family:'Fraunces', serif;}
-
-  .features{padding:110px 0; border-top:1px solid var(--line-soft);}
-  .features-head{max-width:54ch; margin-bottom:60px;}
-  .features-head h2{font-size:clamp(29px,3.2vw,40px);}
-  .feature-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft);}
-  .feature{background:var(--void); padding:38px;}
-  .feature h3{font-size:18px; margin-bottom:10px; font-weight:500;}
-  .feature p{color:var(--ivory-dim); font-size:14.5px; max-width:36ch;}
-  .feature .tag{font-size:12px; color:var(--gold-bright); font-style:italic; font-family:'Fraunces', serif; margin-bottom:14px; display:block;}
-
-  .outcome{padding:110px 0; border-top:1px solid var(--line-soft);}
-  .outcome-panel{background:var(--panel); border:1px solid var(--line); border-radius:2px; padding:60px; display:grid; grid-template-columns:1fr auto 1fr; gap:44px; align-items:center; position:relative; overflow:hidden;}
-  .outcome-panel::before{content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, var(--gold), var(--emerald-bright), var(--wine-bright), var(--gold));}
-  .outcome-panel .col h4{font-size:13px; color:var(--ivory-dim); font-weight:400; margin-bottom:12px;}
-  .outcome-panel .col .big{font-family:'Fraunces', serif; font-size:46px; color:var(--gold-bright);}
-  .outcome-panel .col p.note{font-size:14px; color:var(--ivory-dim); margin-top:10px; max-width:30ch;}
-  .divider-line{width:1px; height:74px; background:var(--line-soft); justify-self:center;}
-  .outcome-caption{margin-top:24px; font-size:13.5px; color:var(--ivory-dim); font-style:italic; font-family:'Fraunces', serif;}
-
-  .faq{padding:110px 0; border-top:1px solid var(--line-soft);}
-  .faq-head{max-width:50ch; margin-bottom:56px;}
-  .faq-head h2{font-size:clamp(29px,3.2vw,40px);}
-  .faq-list{border-top:1px solid var(--line-soft); max-width:840px;}
-  .faq-list details{border-bottom:1px solid var(--line-soft); padding:24px 0;}
-  .faq-list summary{cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; font-family:'Fraunces', serif; font-size:19px; color:var(--ivory);}
-  .faq-list summary::-webkit-details-marker{display:none;}
-  .faq-list summary .plus{font-family:'Work Sans', sans-serif; font-size:22px; color:var(--gold); transition:transform 0.3s ease;}
-  .faq-list details[open] summary .plus{transform:rotate(45deg);}
-  .faq-list .answer{color:var(--ivory-dim); font-size:15.5px; max-width:62ch; margin-top:16px; line-height:1.7;}
-
-  .close{padding:130px 0 140px; text-align:center; border-top:1px solid var(--line-soft);}
-  .close img{width:60px; margin:0 auto 30px; opacity:0.9;}
-  .close h2{font-size:clamp(32px,4vw,46px); max-width:19ch; margin:0 auto 34px;}
-  .close .cta-sub{margin-top:20px; color:var(--ivory-dim); font-size:14.5px;}
-
-  footer{padding:44px 0; border-top:1px solid var(--line-soft);}
-  footer .wrap{display:flex; justify-content:space-between; align-items:center;}
-  footer .fine{font-size:13px; color:var(--ivory-dim);}
-
-  @media (max-width:900px){
-    .nav-links{display:none;}
-    .hero-grid{grid-template-columns:1fr; gap:52px;}
-    .phone{margin:0 auto;}
-    .problem-grid, .feature-grid{grid-template-columns:1fr; gap:44px;}
-    .steps{grid-template-columns:1fr; row-gap:38px;}
-    .step{border-right:none; border-bottom:1px solid var(--line-soft); padding:0 0 34px 0;}
-    .step:first-child{padding-left:0;}
-    .outcome-panel{grid-template-columns:1fr; text-align:center; padding:44px 30px;}
-    .divider-line{width:70px; height:1px;}
-    footer .wrap{flex-direction:column; gap:16px; text-align:center;}
-    .stat-row{gap:30px;}
-  }
-  @media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important; animation-iteration-count:1 !important;}}
-  a:focus-visible, summary:focus-visible{outline:2px solid var(--gold-bright); outline-offset:3px;}
+body{margin:0;background:#0A0908}
+a{color:#E8C877}a:hover{color:#F3D98F}
+details summary{list-style:none}
+details summary::-webkit-details-marker{display:none}
 </style>
+<style>html{scroll-behavior:smooth}*{box-sizing:border-box}</style>
 </head>
 <body>
-<div class="mesh"></div>
+<div style="background-color: #0A0908; background-image: radial-gradient(720px 620px at 88% -4%, rgba(201,165,74,0.18), rgba(0,0,0,0) 60%), radial-gradient(620px 560px at -6% 14%, rgba(31,59,48,0.48), rgba(0,0,0,0) 62%), radial-gradient(560px 520px at 100% 38%, rgba(107,47,59,0.26), rgba(0,0,0,0) 65%), radial-gradient(700px 600px at 0% 72%, rgba(31,59,48,0.34), rgba(0,0,0,0) 62%), radial-gradient(640px 560px at 96% 92%, rgba(201,165,74,0.10), rgba(0,0,0,0) 62%); color: #F1ECDF; font-family: 'Work Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.65; min-height: 100vh">
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top">
-      <span>Lead Lock</span>
-    </a>
-    <div class="nav-links">
-      <a href="#problem">The problem</a>
-      <a href="#how">How it works</a>
-      <a href="#faq">FAQ</a>
-    </div>
-    <a class="nav-cta" href="https://calendly.com/leadlock-theleadlock/30min" target="_blank" rel="noopener">Book a demo</a>
-  </div>
+<header style="position: sticky; top: 0; z-index: 5; background: rgba(10,9,8,0.78); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(236,231,218,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="font-family: Fraunces, Georgia, serif; font-size: 24px; color: #F1ECDF; text-decoration: none; letter-spacing: -0.01em">Lead Lock</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 36px; font-size: 15px">
+<a href="#problem" style="color: #A89F8C; text-decoration: none">The problem</a>
+<a href="#how" style="color: #A89F8C; text-decoration: none">How it works</a>
+<a href="#included" style="color: #A89F8C; text-decoration: none">What you get</a>
+<a href="#faq" style="color: #A89F8C; text-decoration: none">FAQ</a>
 </nav>
-
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="hero-eyebrow">Med spa lead recovery</p>
-      <h1>Your paid leads deserve an <em>instant</em> reply.</h1>
-      <p class="lead">Lead Lock catches every missed call and after-hours inquiry, and gets the client a text and email within a minute — with a direct link to book, before they call the next spa on their list.</p>
-      <div class="cta-row">
-        <a class="btn-primary" href="https://calendly.com/leadlock-theleadlock/30min" target="_blank" rel="noopener">Book a free demo</a>
-        <a class="btn-ghost" href="#how">See how it works</a>
-      </div>
-      <div class="stat-row">
-        <div><div class="stat-num">&lt;60s</div><div class="stat-label">Time to first response</div></div>
-        <div><div class="stat-num">24/7</div><div class="stat-label">Coverage, including after hours</div></div>
-        <div><div class="stat-num">0</div><div class="stat-label">Extra steps for your front desk</div></div>
-      </div>
-    </div>
-    <div class="phone">
-      <div class="phone-head">
-        <div class="phone-avatar">LL</div>
-        <div>
-          <div class="who">Lead Lock</div>
-          <div class="status">Missed call detected</div>
-        </div>
-      </div>
-      <div class="bubble in">Missed call from (305) 555-0148 — no answer after 15s</div>
-      <div class="bubble-time left">9:42 PM</div>
-      <div class="bubble out">Hi! Sorry we missed you at Luxe Med Spa — grab a time that works for you here 👇</div>
-      <div class="bubble-time">9:42 PM · sent automatically</div>
-      <div class="phone-cta">Booking link sent by SMS + email</div>
-    </div>
-  </div>
+<a href="https://calendly.com/leadlock-theleadlock/30min" style="border: 1px solid #C9A54A; color: #E8C877; padding: 13px 24px; text-decoration: none; font-size: 15px">Book a call</a>
+</div>
 </header>
 
-<section class="problem" id="problem">
-  <div class="wrap problem-grid">
-    <div>
-      <p class="section-label">The problem</p>
-      <h2>You're paying for leads that go cold in minutes.</h2>
-      <p class="sub">The first provider to respond usually wins the booking. If a call rings out or an inquiry sits for even an hour, that client has likely already reached out to someone else.</p>
-    </div>
-    <ul class="problem-list">
-      <li><span class="x">—</span> Your front desk can't answer every call while a client is in the chair.</li>
-      <li><span class="x">—</span> After-hours and weekend inquiries currently go straight to voicemail.</li>
-      <li><span class="x">—</span> A caller who doesn't get through rarely calls back — they just try the next spa.</li>
-      <li><span class="x">—</span> Manual follow-up is inconsistent and easy to let slip on a busy day.</li>
-    </ul>
-  </div>
+<section id="top" style="max-width: 1240px; margin: 0 auto; padding: 120px 40px 104px; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
+<div style="flex: 1 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 30px">
+<div style="display: flex; align-items: center; gap: 14px"><span aria-hidden="true" style="width: 28px; height: 1px; background: #C9A54A"></span><span style="color: #E8C877; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 17px">Kitchen &amp; bathroom lead generation · England</span></div>
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(42px, 5.4vw, 72px); line-height: 1.06; letter-spacing: -0.012em">Booked home surveys, <em style="color: #C9A54A; font-style: italic">not</em> just leads.</h1>
+<p style="margin: 0; color: #A89F8C; font-size: 19px; max-width: 560px">We run your Meta ads, and our AI assistant rings every new enquiry within 60 seconds, qualifies the job and books the survey straight into your diary. You simply turn up.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; padding-top: 4px">
+<a href="https://calendly.com/leadlock-theleadlock/30min" style="background: #C9A54A; color: #17140F; padding: 19px 34px; font-weight: 500; text-decoration: none">Book a free 15-minute call</a>
+<a href="#how" style="color: #F1ECDF; text-decoration: underline; text-decoration-color: rgba(241,236,223,0.35); text-underline-offset: 7px; padding: 12px 0">See how it works</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 56px; padding-top: 28px; border-top: 1px solid rgba(236,231,218,0.08)">
+<div><div style="font-family: Fraunces, Georgia, serif; font-size: 40px; line-height: 1; color: #F1ECDF">&lt;60s</div><div style="color: #A89F8C; font-size: 14px; padding-top: 10px">Enquiry to first call</div></div>
+<div><div style="font-family: Fraunces, Georgia, serif; font-size: 40px; line-height: 1; color: #F1ECDF">7 days</div><div style="color: #A89F8C; font-size: 14px; padding-top: 10px">Evenings &amp; weekends covered</div></div>
+<div><div style="font-family: Fraunces, Georgia, serif; font-size: 40px; line-height: 1; color: #F1ECDF">0</div><div style="color: #A89F8C; font-size: 14px; padding-top: 10px">Call-backs for you to chase</div></div>
+</div>
+</div>
+
+<div style="flex: 1 1 400px; min-width: 0; max-width: 460px; position: relative">
+<div aria-hidden="true" style="position: absolute; inset: -40px; background-image: radial-gradient(closest-side, rgba(201,165,74,0.22), rgba(0,0,0,0)); filter: blur(10px)"></div>
+<div style="position: relative; background-image: linear-gradient(160deg, rgba(36,31,22,0.92), rgba(18,16,12,0.92)); border: 1px solid rgba(232,200,119,0.18); border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 40px 80px rgba(0,0,0,0.55)">
+<div style="display: flex; gap: 14px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid rgba(236,231,218,0.08)">
+<div aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background-image: linear-gradient(135deg, #C9A54A, #1F3B30); color: #F1ECDF; display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-size: 16px">LL</div>
+<div style="flex: 1"><div style="font-weight: 500">New Facebook enquiry</div><div style="color: #A89F8C; font-size: 14px">Bathroom refit · Leeds, LS6</div></div>
+<div style="font-size: 13px; color: #A89F8C">8:14 pm</div>
+</div>
+<div style="background: rgba(236,231,218,0.05); border: 1px solid rgba(236,231,218,0.06); border-radius: 14px; padding: 14px 16px; font-size: 15px; color: #CFC7B6">Form submitted. AI assistant calling now · 0:42</div>
+<div style="align-self: flex-end; max-width: 310px; background-image: linear-gradient(135deg, #E8C877, #C9A54A); color: #17140F; border-radius: 14px 14px 4px 14px; padding: 14px 16px; font-size: 15px">“Hi Sarah, it's the team at Harrow Bathrooms. You asked about a new bathroom — have you got two minutes?”</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 14px">
+<div style="background: rgba(236,231,218,0.04); border: 1px solid rgba(236,231,218,0.06); border-radius: 12px; padding: 12px"><div style="color: #A89F8C; font-size: 12px">Budget</div><div>£8–12k</div></div>
+<div style="background: rgba(236,231,218,0.04); border: 1px solid rgba(236,231,218,0.06); border-radius: 12px; padding: 12px"><div style="color: #A89F8C; font-size: 12px">Timeline</div><div>2 months</div></div>
+<div style="background: rgba(236,231,218,0.04); border: 1px solid rgba(236,231,218,0.06); border-radius: 12px; padding: 12px"><div style="color: #A89F8C; font-size: 12px">Area</div><div>Covered</div></div>
+</div>
+<div style="background: rgba(31,59,48,0.75); border: 1px solid rgba(90,160,130,0.35); color: #CDEBDD; border-radius: 14px; padding: 15px 16px; font-size: 15px; text-align: center; font-family: Fraunces, Georgia, serif; font-style: italic">Survey booked · Thursday 10:00 · in your diary</div>
+<p style="margin: 0; color: #8F8778; font-size: 12px; text-align: center">Example call, for illustration</p>
+</div>
+</div>
 </section>
 
-<section class="how" id="how">
-  <div class="wrap">
-    <div class="how-head">
-      <p class="section-label">How it works</p>
-      <h2>From a missed ring to a booked appointment, in under a minute.</h2>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h3>The phone goes unanswered</h3>
-        <p>After 15 seconds of ringing, Lead Lock steps in automatically. Your number and phone system stay exactly as they are.</p>
-        <span class="step-time">0:15</span>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h3>The client gets a text and email</h3>
-        <p>A short, on-brand message goes out immediately with a direct link to book — no forms, no waiting on a call back.</p>
-        <span class="step-time">0:45</span>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h3>Your team sees it happen</h3>
-        <p>The lead, contact details, and booking status show up in your dashboard the moment it happens — nothing to chase down later.</p>
-        <span class="step-time">0:60</span>
-      </div>
-    </div>
-  </div>
+<section id="problem" style="background-image: linear-gradient(rgba(31,59,48,0.18), rgba(0,0,0,0) 70%); border-top: 1px solid rgba(236,231,218,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 40px; display: flex; flex-wrap: wrap; gap: 72px">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: center; gap: 14px"><span aria-hidden="true" style="width: 28px; height: 1px; background: #C9A54A"></span><span style="color: #E8C877; font-family: Fraunces, Georgia, serif; font-style: italic">The problem</span></div>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(32px, 3.8vw, 50px); line-height: 1.12; letter-spacing: -0.01em">Your leads go cold <em style="color: #C9A54A">before</em> you ring them back.</h2>
+<p style="margin: 0; color: #A89F8C">A homeowner fills in a form at 8 pm. You're on a job all the next day and call back at five. By then, they've already booked a survey with someone else.</p>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column">
+<div style="padding: 24px 0; border-bottom: 1px solid rgba(236,231,218,0.08); display: flex; gap: 22px"><span aria-hidden="true" style="color: #C9A54A; font-family: Fraunces, Georgia, serif">—</span><span>You're on site all day, so new enquiries wait hours for a call.</span></div>
+<div style="padding: 24px 0; border-bottom: 1px solid rgba(236,231,218,0.08); display: flex; gap: 22px"><span aria-hidden="true" style="color: #C9A54A; font-family: Fraunces, Georgia, serif">—</span><span>Evening and weekend enquiries — when homeowners actually browse — sit until Monday.</span></div>
+<div style="padding: 24px 0; border-bottom: 1px solid rgba(236,231,218,0.08); display: flex; gap: 22px"><span aria-hidden="true" style="color: #C9A54A; font-family: Fraunces, Georgia, serif">—</span><span>Too many calls are tyre-kickers with no budget or the wrong postcode.</span></div>
+<div style="padding: 24px 0; display: flex; gap: 22px"><span aria-hidden="true" style="color: #C9A54A; font-family: Fraunces, Georgia, serif">—</span><span>Most agencies hand you a spreadsheet of leads, then leave the chasing to you.</span></div>
+</div>
+</div>
 </section>
 
-<section class="features">
-  <div class="wrap">
-    <div class="features-head">
-      <p class="section-label">What it handles for you</p>
-      <h2>Built to run quietly in the background.</h2>
-    </div>
-    <div class="feature-grid">
-      <div class="feature">
-        <span class="tag">Missed calls</span>
-        <h3>Instant call recovery</h3>
-        <p>Any call that rings out triggers an automatic text and email response within about a minute — no staff action required.</p>
-      </div>
-      <div class="feature">
-        <span class="tag">Booking</span>
-        <h3>Direct booking link</h3>
-        <p>The client taps a link and picks a time that works for them, synced straight to your calendar.</p>
-      </div>
-      <div class="feature">
-        <span class="tag">Visibility</span>
-        <h3>Live lead dashboard</h3>
-        <p>See every recovered lead, its source, and its status in one simple view — built for an owner glancing between appointments, not a data analyst.</p>
-      </div>
-      <div class="feature">
-        <span class="tag">Setup</span>
-        <h3>On your existing number</h3>
-        <p>No new phone number, no new hardware. Lead Lock connects to what you already use and stays out of your team's way.</p>
-      </div>
-    </div>
-  </div>
+<section id="how" style="max-width: 1240px; margin: 0 auto; padding: 112px 40px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 14px"><span aria-hidden="true" style="width: 28px; height: 1px; background: #C9A54A"></span><span style="color: #E8C877; font-family: Fraunces, Georgia, serif; font-style: italic">How it works</span></div>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(32px, 3.8vw, 50px); line-height: 1.12; letter-spacing: -0.01em">From an advert to a booked survey — <em style="color: #C9A54A">without</em> lifting the phone.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px">
+<div style="background-image: linear-gradient(170deg, rgba(36,31,22,0.7), rgba(16,14,11,0.7)); border: 1px solid rgba(236,231,218,0.08); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: Fraunces, Georgia, serif; font-size: 48px; color: #C9A54A; line-height: 1">1</span><span style="font-size: 13px; color: #A89F8C; letter-spacing: 0.08em">DAY ONE</span></div>
+<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 24px">We run your Meta ads</h3>
+<p style="margin: 0; color: #A89F8C">Facebook and Instagram adverts built around your own project photos, shown to homeowners in the postcodes you cover.</p>
+</div>
+<div style="background-image: linear-gradient(170deg, rgba(36,31,22,0.7), rgba(16,14,11,0.7)); border: 1px solid rgba(236,231,218,0.08); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: Fraunces, Georgia, serif; font-size: 48px; color: #C9A54A; line-height: 1">2</span><span style="font-size: 13px; color: #A89F8C; letter-spacing: 0.08em">0:60</span></div>
+<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 24px">AI calls within a minute</h3>
+<p style="margin: 0; color: #A89F8C">Every enquiry gets a friendly call straight away, day or night. It checks the project, budget, timeline and postcode, and politely filters out time-wasters.</p>
+</div>
+<div style="background-image: linear-gradient(170deg, rgba(31,59,48,0.55), rgba(16,14,11,0.7)); border: 1px solid rgba(90,160,130,0.25); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: Fraunces, Georgia, serif; font-size: 48px; color: #C9A54A; line-height: 1">3</span><span style="font-size: 13px; color: #A89F8C; letter-spacing: 0.08em">BOOKED</span></div>
+<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 24px">The survey lands in your diary</h3>
+<p style="margin: 0; color: #A89F8C">Qualified homeowners are booked into a free slot in your calendar, with the job details already filled in. You simply turn up.</p>
+</div>
+</div>
 </section>
 
-<section class="outcome">
-  <div class="wrap">
-    <p class="section-label">What recovery looks like</p>
-    <div class="outcome-panel">
-      <div class="col">
-        <h4>A typical spa, missing calls quietly</h4>
-        <div class="big">~30</div>
-        <p class="note">unanswered calls in a month, most never followed up on</p>
-      </div>
-      <div class="divider-line"></div>
-      <div class="col">
-        <h4>With Lead Lock running</h4>
-        <div class="big">8–12</div>
-        <p class="note">of those calls turn into booked appointments instead of silence</p>
-      </div>
-    </div>
-    <p class="outcome-caption">Illustrative figures for a front desk answering 25–35 calls a day — your numbers depend on your call volume and average ticket.</p>
-  </div>
+<section id="included" style="background-image: linear-gradient(rgba(107,47,59,0.12), rgba(0,0,0,0) 70%); border-top: 1px solid rgba(236,231,218,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 40px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 14px"><span aria-hidden="true" style="width: 28px; height: 1px; background: #C9A54A"></span><span style="color: #E8C877; font-family: Fraunces, Georgia, serif; font-style: italic">What you get</span></div>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(32px, 3.8vw, 50px); line-height: 1.12; letter-spacing: -0.01em">Done for you, from first click to <em style="color: #C9A54A">booked</em> survey.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: rgba(236,231,218,0.08); border: 1px solid rgba(236,231,218,0.08); border-radius: 20px; overflow: hidden">
+<div style="background: #0E0D0B; padding: 36px; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; color: #E8C877; font-family: Fraunces, Georgia, serif; font-style: italic">Advertising</p><h3 style="margin: 0; font-size: 19px; font-weight: 500">Meta campaigns, managed</h3><p style="margin: 0; color: #A89F8C; font-size: 16px">Creative, targeting and lead forms set up and refined for kitchen and bathroom work.</p></div>
+<div style="background: #0E0D0B; padding: 36px; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; color: #E8C877; font-family: Fraunces, Georgia, serif; font-style: italic">Speed</p><h3 style="margin: 0; font-size: 19px; font-weight: 500">AI calling assistant</h3><p style="margin: 0; color: #A89F8C; font-size: 16px">Calls every lead in under a minute and asks the questions you'd ask, in your company's name.</p></div>
+<div style="background: #0E0D0B; padding: 36px; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; color: #E8C877; font-family: Fraunces, Georgia, serif; font-style: italic">Booking</p><h3 style="margin: 0; font-size: 19px; font-weight: 500">Straight into your calendar</h3><p style="margin: 0; color: #A89F8C; font-size: 16px">Works with Google or Outlook. Only the survey slots you choose are ever offered.</p></div>
+<div style="background: #0E0D0B; padding: 36px; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; color: #E8C877; font-family: Fraunces, Georgia, serif; font-style: italic">Visibility</p><h3 style="margin: 0; font-size: 19px; font-weight: 500">Every lead in one view</h3><p style="margin: 0; color: #A89F8C; font-size: 16px">Each enquiry, its call notes and whether it booked — built for an owner glancing between jobs.</p></div>
+</div>
+</div>
 </section>
 
-<section class="faq" id="faq">
-  <div class="wrap">
-    <div class="faq-head">
-      <p class="section-label">Before you book</p>
-      <h2>A few things owners usually ask.</h2>
-    </div>
-    <div class="faq-list">
-      <details>
-        <summary>Does this replace my front desk or phone system?<span class="plus">+</span></summary>
-        <p class="answer">No. Your number and staff stay exactly as they are. Lead Lock only steps in on the calls that would otherwise go unanswered.</p>
-      </details>
-      <details>
-        <summary>How long does setup take?<span class="plus">+</span></summary>
-        <p class="answer">Most spas are live within a few business days. We connect to your existing phone line and booking calendar — there's nothing new for your team to learn day to day.</p>
-      </details>
-      <details>
-        <summary>What does the client actually receive?<span class="plus">+</span></summary>
-        <p class="answer">A short text and email within about a minute of the missed call, with a direct link to book a time — written in your spa's voice, not a generic auto-reply.</p>
-      </details>
-      <details>
-        <summary>Do you work outside med spas?<span class="plus">+</span></summary>
-        <p class="answer">Right now we focus specifically on med spas, so the timing, tone, and booking flow are built around how your clients actually reach out.</p>
-      </details>
-    </div>
-  </div>
+<section style="border-top: 1px solid rgba(236,231,218,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 40px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 14px"><span aria-hidden="true" style="width: 28px; height: 1px; background: #C9A54A"></span><span style="color: #E8C877; font-family: Fraunces, Georgia, serif; font-style: italic">Listen first</span></div>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.12; letter-spacing: -0.01em">Hear <em style="color: #C9A54A">exactly</em> what your enquiries will hear.</h2>
+<p style="margin: 0; color: #A89F8C">No scripts read by a call centre, no robotic menus. A calm, friendly call in your company's name, the moment a homeowner reaches out.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; background-image: linear-gradient(160deg, rgba(36,31,22,0.85), rgba(18,16,12,0.85)); border: 1px solid rgba(232,200,119,0.22); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 26px">Hear a real call</h3>
+<p style="margin: 0; color: #A89F8C; font-size: 16px">Two minutes of the AI assistant qualifying a homeowner and booking a survey — exactly what your enquiries would hear.</p>
+<a href="https://calendly.com/leadlock-theleadlock/30min" style="align-self: flex-start; border: 1px solid #C9A54A; color: #E8C877; padding: 13px 24px; text-decoration: none">Request the recording</a>
+</div>
+</div>
 </section>
 
-<section class="close">
-  <div class="wrap">
-    <h2>Stop losing clients to a phone that rang too long.</h2>
-    <a class="btn-primary" href="https://calendly.com/leadlock-theleadlock/30min" target="_blank" rel="noopener">Book a free demo</a>
-    <p class="cta-sub">15 minutes. We'll show you exactly how it runs on your line.</p>
-  </div>
+<section id="faq" style="background-image: linear-gradient(rgba(31,59,48,0.16), rgba(0,0,0,0) 65%); border-top: 1px solid rgba(236,231,218,0.08)">
+<div style="max-width: 880px; margin: 0 auto; padding: 112px 40px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 14px"><span aria-hidden="true" style="width: 28px; height: 1px; background: #C9A54A"></span><span style="color: #E8C877; font-family: Fraunces, Georgia, serif; font-style: italic">Before you book</span></div>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.12">A few things owners usually ask.</h2>
+</div>
+<div style="display: flex; flex-direction: column">
+<details style="border-bottom: 1px solid rgba(236,231,218,0.08); padding: 24px 0"><summary style="cursor: pointer; font-size: 18px; display: flex; justify-content: space-between; gap: 16px"><span>Does the AI sound like a robot?</span><span aria-hidden="true" style="color: #C9A54A">+</span></summary><p style="margin: 14px 0 0; color: #A89F8C">It's a natural, friendly voice that introduces itself on behalf of your company. If a homeowner would rather speak to a person, it takes their details and you get a note to call them back.</p></details>
+<details style="border-bottom: 1px solid rgba(236,231,218,0.08); padding: 24px 0"><summary style="cursor: pointer; font-size: 18px; display: flex; justify-content: space-between; gap: 16px"><span>Do I need to change my website or phone number?</span><span aria-hidden="true" style="color: #C9A54A">+</span></summary><p style="margin: 14px 0 0; color: #A89F8C">No. Leads come from your new Meta ads, and bookings go into the calendar you already use.</p></details>
+<details style="border-bottom: 1px solid rgba(236,231,218,0.08); padding: 24px 0"><summary style="cursor: pointer; font-size: 18px; display: flex; justify-content: space-between; gap: 16px"><span>How does the AI know who's worth booking?</span><span aria-hidden="true" style="color: #C9A54A">+</span></summary><p style="margin: 14px 0 0; color: #A89F8C">We set the rules with you: the postcodes you cover, your minimum budget and the work you take on. Anyone outside them isn't booked.</p></details>
+<details style="padding: 24px 0"><summary style="cursor: pointer; font-size: 18px; display: flex; justify-content: space-between; gap: 16px"><span>How quickly can we go live?</span><span aria-hidden="true" style="color: #C9A54A">+</span></summary><p style="margin: 14px 0 0; color: #A89F8C">We'll need your project photos, service area and calendar access. From there we build the adverts and the call script with you, and you approve everything before it goes live.</p></details>
+</div>
+</div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <a class="brand" href="#top">
-      <span>Lead Lock</span>
-    </a>
-    <span class="fine">© 2026 Lead Lock. All rights reserved.</span>
-  </div>
+<section style="border-top: 1px solid rgba(236,231,218,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 136px 40px; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.12; max-width: 880px; letter-spacing: -0.01em">Fill your diary for the <em style="color: #C9A54A">busiest</em> season of the year.</h2>
+<p style="margin: 0; color: #A89F8C; max-width: 560px">January to March is when homeowners plan new kitchens and bathrooms. Fifteen minutes, and we'll show you exactly how it would run for your company.</p>
+<a href="https://calendly.com/leadlock-theleadlock/30min" style="background: #C9A54A; color: #17140F; padding: 19px 36px; font-weight: 500; text-decoration: none">Book a free 15-minute call</a>
+</div>
+</section>
+
+<footer style="border-top: 1px solid rgba(236,231,218,0.08)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 36px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; color: #A89F8C; font-size: 14px">
+<span style="font-family: Fraunces, Georgia, serif; color: #F1ECDF; font-size: 22px">Lead Lock</span>
+<span>© 2026 Lead Lock. All rights reserved. · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+</div>
 </footer>
 
+</div>
 </body>
 </html>
